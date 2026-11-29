@@ -1,6 +1,6 @@
 
 import { useEffect, useState } from "react";
-import { obtenerProductos, type Producto } from "../services/productosServices";
+import { eliminarProducto, obtenerProductos, type Producto } from "../services/productosServices";
 
 
 //definicion interface
@@ -76,9 +76,8 @@ function ProductoLista({ onEditar }: Props) {
                                     </button>
 
                                     <button
-                                        onClick={() => {
-     
-                                        }}
+                                        onClick={() => eliminarProducto(producto.id)     
+                                        }
                                     >
                                         Eliminar
                                     </button>
