@@ -1,6 +1,6 @@
 
 import { useState } from "react";
-import { crearProducto, type Producto } from "../services/productosServices";
+import { actualizarProducto, crearProducto, type Producto } from "../services/productosServices";
 
 
 interface Props {
@@ -26,27 +26,41 @@ function ProductoForm({ productoEditar, onGuardado }: Props) {
             return;
         }
         try {
-            const nuevoProducto = {
-                nombre,
-                categoria,
-                precio: Number(precio),
-                stock: Number(stock),
-                proveedor: {
-                    nombre: proveedorNombre,
-                    ciudad: proveedorCiudad
-                }
-            };
+
 
             if (productoEditar) {
-                await crearProducto(nuevoProducto);
+                const modificarProducto = {
+                    id: productoEditar.id,
+                    nombre,
+                    categoria,
+                    precio: Number(precio),
+                    stock: Number(stock),
+                    proveedor: {
+                        nombre: proveedorNombre,
+                        ciudad: proveedorCiudad
+                    }
+                };
+                await actualizarProducto(modificarProducto);
                 alert("Producto modificado con ID: " + productoEditar.id);
-                onGuardado();
+                
             } else {
+                const nuevoProducto = {
+                    nombre,
+                    categoria,
+                    precio: Number(precio),
+                    stock: Number(stock),
+                    proveedor: {
+                        nombre: proveedorNombre,
+                        ciudad: proveedorCiudad
+                    }
+                };
+
                 const id = await crearProducto(nuevoProducto);
                 alert("Producto registrado. ID: " + id);
             }
 
             limpiar();
+            onGuardado();
 
 
         } catch (error) {
