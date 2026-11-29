@@ -2,6 +2,7 @@ import { useState } from 'react'
 import ProductoForm from './pages/ProductoForm'
 import ProductoLista from './componentes/ProductosLista'
 import type { Producto } from './services/productosServices';
+import ProductoListaPaginacion from './componentes/ProductosListaPaginacion';
 
 function App() {
 
@@ -17,8 +18,11 @@ function App() {
           setEditarProducto(null);
         }}
       />
-      <ProductoLista 
-      onEditar={setEditarProducto}
+      <ProductoLista
+        onEditar={setEditarProducto}
+      />
+      <ProductoListaPaginacion
+        onEditar={setEditarProducto}
       />
     </>
   )
