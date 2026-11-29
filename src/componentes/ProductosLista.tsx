@@ -1,4 +1,4 @@
-
+import { FiDatabase, FiLayers, FiFilter, FiEdit2, FiTrash2 } from "react-icons/fi";
 import { useEffect, useState } from "react";
 import { eliminarProducto, obtenerProductos, obtenerProductosCategoria, type Producto } from "../services/productosServices";
 
@@ -46,79 +46,63 @@ function ProductoLista({ onEditar }: Props) {
     };
 
 
+
+
     return (
-        <div>
+        <div className="panel-card">
+            <h2 className="panel-titulo">
+                <span className="panel-icono"><FiDatabase /></span>
+                Lista de Productos-Sin Sincronizacion
+            </h2>
 
-            <h2>Lista de Productos-Sin Sincronizacion</h2>
-
-            <button onClick={() => cargarProductos()}>
-                Mostrar todos
-            </button>
-
-            <button onClick={manejarFiltrarCategoria}>
-                Filtrar Tecnología
-            </button>
+            <div className="barra-filtros">
+                <button type="button" className="btn btn-filtro" onClick={() => cargarProductos()}>
+                    <FiLayers /> Mostrar todos ({productos.length})
+                </button>
+                <button type="button" className="btn btn-filtro" onClick={manejarFiltrarCategoria}>
+                    <FiFilter /> Filtrar Tecnología
+                </button>
+            </div>
 
             {productos.length === 0 ? (
-
-                <p>No existen productos que mostrar</p>
-
+                <p className="estado-vacio">No existen productos que mostrar</p>
             ) : (
-
-                <table border={1}>
-
-                    <thead>
-                        <tr>
-                            <th>Nombre</th>
-                            <th>Categoría</th>
-                            <th>Precio</th>
-                            <th>Stock</th>
-                            <th>Proveedor</th>
-                            <th>Ciudad</th>
-                            <th>Acciones</th>
-                        </tr>
-                    </thead>
-
-                    <tbody>
-
-                        {productos.map((producto) => (
-
-                            <tr key={producto.id}>
-
-                                <td>{producto.nombre}</td>
-                                <td>{producto.categoria}</td>
-                                <td>{producto.precio.toFixed(2)}</td>
-                                <td>{producto.stock}</td>
-                                <td>{producto.proveedor.nombre}</td>
-                                <td>{producto.proveedor.ciudad}</td>
-
-                                <td>
-
-                                    <button
-                                        onClick={() => onEditar(producto)}
-                                    >
-                                        Editar
-                                    </button>
-
-                                    <button
-                                        onClick={() => eliminarProducto(producto.id)
-                                        }
-                                    >
-                                        Eliminar
-                                    </button>
-
-                                </td>
-
+                <div className="tabla-wrapper">
+                    <table className="tabla-futurista">
+                        <thead>
+                            <tr>
+                                <th>Nombre</th>
+                                <th>Categoría</th>
+                                <th>Precio</th>
+                                <th>Stock</th>
+                                <th>Proveedor</th>
+                                <th>Ciudad</th>
+                                <th>Acciones</th>
                             </tr>
-
-                        ))}
-
-                    </tbody>
-
-                </table>
-
+                        </thead>
+                        <tbody>
+                            {productos.map((producto) => (
+                                <tr key={producto.id}>
+                                    <td>{producto.nombre}</td>
+                                    <td>{producto.categoria}</td>
+                                    <td className="celda-precio">{producto.precio.toFixed(2)}</td>
+                                    <td className="celda-stock">{producto.stock}</td>
+                                    <td>{producto.proveedor.nombre}</td>
+                                    <td>{producto.proveedor.ciudad}</td>
+                                    <td className="celda-acciones">
+                                        <button type="button" className="btn btn-accion btn-editar" onClick={() => onEditar(producto)}>
+                                            <FiEdit2 /> Editar
+                                        </button>
+                                        <button type="button" className="btn btn-accion btn-eliminar" onClick={() => eliminarProducto(producto.id)}>
+                                            <FiTrash2 /> Eliminar
+                                        </button>
+                                    </td>
+                                </tr>
+                            ))}
+                        </tbody>
+                    </table>
+                </div>
             )}
-
         </div>
     );
 }

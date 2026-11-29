@@ -1,4 +1,4 @@
-
+import { FiList, FiEdit2, FiTrash2, FiChevronLeft, FiChevronRight } from "react-icons/fi";
 import { useEffect, useState } from "react";
 import { eliminarProducto, escucharProductosPaginados, TAMANIO_PAGINA, type Producto } from "../services/productosServices";
 import type { DocumentData, QueryDocumentSnapshot } from "firebase/firestore";
@@ -85,51 +85,61 @@ function ProductoListaPaginacion({ onEditar }: Props) {
     };
 
 
+
     return (
-        <div>
-            <h2>Lista de productos paginada</h2>
+        <div className="panel-card">
+            <h2 className="panel-titulo">
+                <span className="panel-icono"><FiList /></span>
+                Lista de productos con sincronizacion y paginacion
+            </h2>
 
             {productos.length === 0 ? (
-                <p>No existen productos que mostrar</p>
+                <p className="estado-vacio">No existen productos que mostrar</p>
             ) : (
-                <table border={1}>
-                    <thead>
-                        <tr>
-                            <th>Nombre</th>
-                            <th>Categoría</th>
-                            <th>Precio</th>
-                            <th>Stock</th>
-                            <th>Proveedor</th>
-                            <th>Ciudad</th>
-                            <th>Acciones</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        {productos.map((producto) => (
-                            <tr key={producto.id}>
-                                <td>{producto.nombre}</td>
-                                <td>{producto.categoria}</td>
-                                <td>{producto.precio.toFixed(2)}</td>
-                                <td>{producto.stock}</td>
-                                <td>{producto.proveedor.nombre}</td>
-                                <td>{producto.proveedor.ciudad}</td>
-                                <td>
-                                    <button onClick={() => onEditar(producto)}>Editar</button>
-                                    <button onClick={() => manejarEliminar(producto.id)}>Eliminar</button>
-                                </td>
+                <div className="tabla-wrapper">
+                    <table className="tabla-futurista">
+                        <thead>
+                            <tr>
+                                <th>Nombre</th>
+                                <th>Categoría</th>
+                                <th>Precio</th>
+                                <th>Stock</th>
+                                <th>Proveedor</th>
+                                <th>Ciudad</th>
+                                <th>Acciones</th>
                             </tr>
-                        ))}
-                    </tbody>
-                </table>
+                        </thead>
+                        <tbody>
+                            {productos.map((producto) => (
+                                <tr key={producto.id}>
+                                    <td>{producto.nombre}</td>
+                                    <td>{producto.categoria}</td>
+                                    <td className="celda-precio">{producto.precio.toFixed(2)}</td>
+                                    <td className="celda-stock">{producto.stock}</td>
+                                    <td>{producto.proveedor.nombre}</td>
+                                    <td>{producto.proveedor.ciudad}</td>
+                                    <td className="celda-acciones">
+                                        <button type="button" className="btn btn-accion btn-editar" onClick={() => onEditar(producto)}>
+                                            <FiEdit2 /> Editar
+                                        </button>
+                                        <button type="button" className="btn btn-accion btn-eliminar" onClick={() => manejarEliminar(producto.id)}>
+                                            <FiTrash2 /> Eliminar
+                                        </button>
+                                    </td>
+                                </tr>
+                            ))}
+                        </tbody>
+                    </table>
+                </div>
             )}
 
-            <div>
-                <button type="button" onClick={regresarPagina} disabled={numeroPagina <= 1}>
-                    « Anterior
+            <div className="paginacion-bar">
+                <button type="button" className="btn" onClick={regresarPagina} disabled={numeroPagina <= 1}>
+                    <FiChevronLeft /> Anterior
                 </button>
-                <span> Página {numeroPagina} </span>
-                <button type="button" onClick={siguientePagina} disabled={!hayMas}>
-                    Siguiente »
+                <span className="pagina-indicador">Página {numeroPagina}</span>
+                <button type="button" className="btn" onClick={siguientePagina} disabled={!hayMas}>
+                    Siguiente <FiChevronRight />
                 </button>
             </div>
         </div>

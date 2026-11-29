@@ -1,4 +1,4 @@
-
+import { FiPlusCircle, FiSave, FiTruck, FiTag, FiDollarSign, FiLayers, FiMapPin, FiBox } from "react-icons/fi";
 import { useState } from "react";
 import { actualizarProducto, crearProducto, type Producto } from "../services/productosServices";
 
@@ -104,68 +104,76 @@ function ProductoForm({ productoEditar, onGuardado }: Props) {
 
 
     return (
-        <form onSubmit={handleSubmit}>
+        <form onSubmit={handleSubmit} className="panel-card form-grid">
+            <h2 className="panel-titulo">
+                <span className="panel-icono">
+                    {productoEditar ? <FiSave /> : <FiPlusCircle />}
+                </span>
+                {productoEditar ? "Actualizar Producto" : "Registrar Producto"}
+            </h2>
 
-            <h2>Registrar Producto</h2>
+            <div className="campo-grupo">
+                <label><FiBox /> Nombre:</label>
+                <input
+                    type="text"
+                    value={nombre}
+                    onChange={(e) => setNombre(e.target.value)}
+                />
+            </div>
 
-            <label>Nombre:</label>
-            <input
-                type="text"
-                value={nombre}
-                onChange={(e) => setNombre(e.target.value)}
-            />
+            <div className="campo-grupo">
+                <label><FiTag /> Categoría:</label>
+                <input
+                    type="text"
+                    value={categoria}
+                    onChange={(e) => setCategoria(e.target.value)}
+                />
+            </div>
 
-            <br />
+            <div className="campo-grupo">
+                <label><FiDollarSign /> Precio:</label>
+                <input
+                    type="number"
+                    value={precio}
+                    onChange={(e) => setPrecio(e.target.value)}
+                />
+            </div>
 
-            <label>Categoría:</label>
-            <input
-                type="text"
-                value={categoria}
-                onChange={(e) => setCategoria(e.target.value)}
-            />
+            <div className="campo-grupo">
+                <label><FiLayers /> Stock:</label>
+                <input
+                    type="number"
+                    value={stock}
+                    onChange={(e) => setStock(e.target.value)}
+                />
+            </div>
 
-            <br />
+            <h3 className="subtitulo-seccion">
+                <FiTruck /> Datos del proveedor
+            </h3>
 
-            <label>Precio:</label>
-            <input
-                type="number"
-                value={precio}
-                onChange={(e) => setPrecio(e.target.value)}
-            />
+            <div className="campo-grupo">
+                <label><FiTruck /> Nombre del proveedor:</label>
+                <input
+                    type="text"
+                    value={proveedorNombre}
+                    onChange={(e) => setProveedorNombre(e.target.value)}
+                />
+            </div>
 
-            <br />
+            <div className="campo-grupo">
+                <label><FiMapPin /> Ciudad:</label>
+                <input
+                    type="text"
+                    value={proveedorCiudad}
+                    onChange={(e) => setProveedorCiudad(e.target.value)}
+                />
+            </div>
 
-            <label>Stock:</label>
-            <input
-                type="number"
-                value={stock}
-                onChange={(e) => setStock(e.target.value)}
-            />
-
-            <h3>Datos del proveedor</h3>
-
-            <label>Nombre del proveedor:</label>
-            <input
-                type="text"
-                value={proveedorNombre}
-                onChange={(e) => setProveedorNombre(e.target.value)}
-            />
-
-            <br />
-
-            <label>Ciudad:</label>
-            <input
-                type="text"
-                value={proveedorCiudad}
-                onChange={(e) => setProveedorCiudad(e.target.value)}
-            />
-
-            <br />
-
-            <button type="submit" className="boton">
+            <button type="submit" className="btn btn-primario boton">
+                {productoEditar ? <FiSave /> : <FiPlusCircle />}
                 {productoEditar ? "Actualizar" : "Registrar"}
             </button>
-
         </form>
     );
 };

@@ -10,7 +10,7 @@ function App() {
 
 
   return (
-    <>
+    <div className="app-shell">
       <ProductoForm
         key={editarProducto?.id ?? "Nuevo"}
         productoEditar={editarProducto}
@@ -24,7 +24,7 @@ function App() {
       <ProductoListaPaginacion
         onEditar={setEditarProducto}
       />
-    </>
+    </div>
   )
 }
 
