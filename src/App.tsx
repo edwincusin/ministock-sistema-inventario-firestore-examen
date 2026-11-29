@@ -1,11 +1,11 @@
 import { useState } from 'react'
+import ProductoForm from './pages/ProductoForm'
 
 function App() {
-  const [count, setCount] = useState(0)
 
   return (
     <>
-    
+    <ProductoForm/>
     </>
   )
 }
