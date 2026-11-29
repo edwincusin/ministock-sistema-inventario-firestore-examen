@@ -1,19 +1,24 @@
 
 import { useState } from "react";
-import { crearProducto } from "../services/productosServices";
-
-function ProductoForm() {
-
-    //VARIALES DE ESTADO
-    const [nombre, setNombre] = useState("");
-    const [categoria, setCategoria] = useState("");
-    const [precio, setPrecio] = useState("");
-    const [stock, setStock] = useState("");
-    const [proveedorNombre, setProveedorNombre] = useState("");
-    const [proveedorCiudad, setProveedorCiudad] = useState("");
+import { crearProducto, type Producto } from "../services/productosServices";
 
 
-    //MANEJAR SUBMIT
+interface Props {
+    productoEditar: Producto | null;
+    onGuardado: () => void;
+}
+function ProductoForm({ productoEditar, onGuardado }: Props) {
+
+    // VARIABLES DE ESTADO
+    const [nombre, setNombre] = useState(productoEditar?.nombre ?? "");
+    const [categoria, setCategoria] = useState(productoEditar?.categoria ?? "");
+    const [precio, setPrecio] = useState(productoEditar?.precio.toString() ?? "");
+    const [stock, setStock] = useState(productoEditar?.stock.toString() ?? "");
+    const [proveedorNombre, setProveedorNombre] = useState(productoEditar?.proveedor.nombre ?? "");
+    const [proveedorCiudad, setProveedorCiudad] = useState(productoEditar?.proveedor.ciudad ?? "");
+
+
+    //MANEJAR SUBMIT // GUARDAR PRUDUCTO // EDITAR PRODUCTO
     const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
 
@@ -21,7 +26,6 @@ function ProductoForm() {
             return;
         }
         try {
-
             const nuevoProducto = {
                 nombre,
                 categoria,
@@ -33,9 +37,14 @@ function ProductoForm() {
                 }
             };
 
-            const id = await crearProducto(nuevoProducto);
-
-            alert("Producto registrado. ID: " + id);
+            if (productoEditar) {
+                await crearProducto(nuevoProducto);
+                alert("Producto modificado con ID: " + productoEditar.id);
+                onGuardado();
+            } else {
+                const id = await crearProducto(nuevoProducto);
+                alert("Producto registrado. ID: " + id);
+            }
 
             limpiar();
 
@@ -135,8 +144,8 @@ function ProductoForm() {
 
             <br />
 
-            <button type="submit">
-                Guardar Producto
+            <button type="submit" className="boton">
+                {productoEditar ? "Actualizar" : "Registrar"}
             </button>
 
         </form>

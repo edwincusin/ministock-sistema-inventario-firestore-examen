@@ -1,9 +1,9 @@
 import { db } from "../firebase";
-import { addDoc, collection, getDocs } from "firebase/firestore";
+import { addDoc, collection, doc, getDocs, updateDoc } from "firebase/firestore";
 
 //FORMA /INTERFAZ DEFINIDA DE UN PRODUCTO
 export interface Producto {
-    id?: string;
+    id: string;
     nombre: string;
     categoria:string;
     precio: number;
@@ -33,4 +33,22 @@ export const obtenerProductos=async():Promise<Producto[]>=>{
     })) as Producto[];
 
     return productos;
+}
+
+
+//MODIFICAR UN DOCUMENTO MEDIANTE ID
+export const actualizarProducto = async (producto:Producto) => {
+
+    const productoRef = doc(db, "productos", producto.id);
+
+        await updateDoc(productoRef, {
+        nombre:producto.nombre,
+        precio:producto.precio,
+        stock:producto.stock,
+        categoria:producto.categoria,
+        proveedor:{
+            nombre:producto.proveedor.nombre,
+            ciudad:producto.proveedor.ciudad
+        }
+    });
 }

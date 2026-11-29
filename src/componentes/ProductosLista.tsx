@@ -2,7 +2,13 @@
 import { useEffect, useState } from "react";
 import { obtenerProductos, type Producto } from "../services/productosServices";
 
-function ProductoLista() {
+
+//definicion interface
+interface Props {
+    onEditar: (Producto: Producto) => void;
+}
+
+function ProductoLista({ onEditar }: Props) {
 
     const [productos, setProductos] = useState<Producto[]>([]);
 
@@ -64,7 +70,7 @@ function ProductoLista() {
                                 <td>
 
                                     <button
-                                        onClick={() =>{} }
+                                        onClick={() =>onEditar(producto) }
                                     >
                                         Editar
                                     </button>

@@ -1,14 +1,26 @@
 import { useState } from 'react'
 import ProductoForm from './pages/ProductoForm'
 import ProductoLista from './componentes/ProductosLista'
+import type { Producto } from './services/productosServices';
 
 function App() {
 
+  const [editarProducto, setEditarProducto] = useState<Producto | null>(null);
+
+
   return (
     <>
-    <ProductoForm/>
-    <ProductoLista/>
-    
+      <ProductoForm
+        key={editarProducto?.id ?? "Nuevo"}
+        productoEditar={editarProducto}
+        onGuardado={() => {
+          setEditarProducto(null);
+        }}
+      />
+      <ProductoLista 
+      onEditar={setEditarProducto}
+      />
+
     </>
   )
 }
