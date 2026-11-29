@@ -1,6 +1,6 @@
 
 import { useEffect, useState } from "react";
-import { eliminarProducto, obtenerProductos, type Producto } from "../services/productosServices";
+import { eliminarProducto, obtenerProductos, obtenerProductosCategoria, type Producto } from "../services/productosServices";
 
 
 //definicion interface
@@ -12,10 +12,6 @@ function ProductoLista({ onEditar }: Props) {
 
     const [productos, setProductos] = useState<Producto[]>([]);
 
-
-    // CARGAR PRODUCTOS AL INICIAR EL COMPONENTE     
-    // OBTENER LISTA DE PRODUCTOS
-    useEffect(() => {
     const cargarProductos = async () => {
         try {
             const resultado = await obtenerProductos();
@@ -24,15 +20,44 @@ function ProductoLista({ onEditar }: Props) {
             console.error("Error al obtener productos:", error);
         }
     };
-    cargarProductos()
+
+    // CARGAR PRODUCTOS AL INICIAR EL COMPONENTE     
+    // OBTENER LISTA DE PRODUCTOS
+    useEffect(() => {
+        const cargarProductos = async () => {
+            try {
+                const resultado = await obtenerProductos();
+                setProductos(resultado);
+            } catch (error) {
+                console.error("Error al obtener productos:", error);
+            }
+        };
+        cargarProductos()
     }, []);
 
-    
+    // CONSULTAR PRODUCTOS POR CATEGORIA
+    const manejarFiltrarCategoria = async () => {
+        try {
+            const resultado = await obtenerProductosCategoria();
+            setProductos(resultado);
+        } catch (error) {
+            console.error("Error al consultar productos:", error);
+        }
+    };
+
 
     return (
         <div>
 
             <h2>Lista de Productos-Sin Sincronizacion</h2>
+
+            <button onClick={() => cargarProductos()}>
+                Mostrar todos
+            </button>
+
+            <button onClick={manejarFiltrarCategoria}>
+                Filtrar Tecnología
+            </button>
 
             {productos.length === 0 ? (
 
@@ -70,13 +95,13 @@ function ProductoLista({ onEditar }: Props) {
                                 <td>
 
                                     <button
-                                        onClick={() =>onEditar(producto) }
+                                        onClick={() => onEditar(producto)}
                                     >
                                         Editar
                                     </button>
 
                                     <button
-                                        onClick={() => eliminarProducto(producto.id)     
+                                        onClick={() => eliminarProducto(producto.id)
                                         }
                                     >
                                         Eliminar

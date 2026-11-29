@@ -42,7 +42,7 @@ function ProductoForm({ productoEditar, onGuardado }: Props) {
                 };
                 await actualizarProducto(modificarProducto);
                 alert("Producto modificado con ID: " + productoEditar.id);
-                
+
             } else {
                 const nuevoProducto = {
                     nombre,
@@ -69,6 +69,8 @@ function ProductoForm({ productoEditar, onGuardado }: Props) {
 
         }
     };
+
+    //
 
     //FUNCION LIMPIAR CAMPOS
     function limpiar() {
@@ -98,6 +100,8 @@ function ProductoForm({ productoEditar, onGuardado }: Props) {
 
         return true;
     }
+
+
 
     return (
         <form onSubmit={handleSubmit}>
